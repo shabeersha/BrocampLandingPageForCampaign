@@ -30,16 +30,18 @@ function createApp({
     app.post('/api/leads', express.json({ limit: '8kb' }), express.urlencoded({ limit: '8kb', extended: false }), async (req, res) => {
         res.set('Cache-Control', 'no-store');
         const fields = req.body || {};
+        const fullName = readText(fields.name, 160);
         const firstName = readText(fields.first_name, 80);
         const lastName = readText(fields.last_name, 80);
         const email = readText(fields.email, 254);
+        const hasValidLegacyDetails = firstName && lastName && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         const countryCode = readText(fields.country_code, 4) || '91';
         const phoneInput = readText(fields.phone, 32).replace(/[\s().-]/g, '');
         const phone = phoneInput.startsWith('+') ? phoneInput : `+${countryCode}${phoneInput}`;
         const employmentStatus = employment.get(fields.employment_status);
         const language = fields.language;
 
-        if (fields.company_website || !firstName || !lastName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        if (fields.company_website || (!fullName && !hasValidLegacyDetails) ||
             !/^[1-9]\d{0,2}$/.test(countryCode) || !/^\+[1-9]\d{7,14}$/.test(phone) ||
             !phone.startsWith(`+${countryCode}`) || (countryCode === '91' && !/^\+91\d{10}$/.test(phone)) ||
             !employmentStatus || !languages.has(language)) {
@@ -51,8 +53,7 @@ function createApp({
         }
 
         const lead = {
-            name: `${firstName} ${lastName}`,
-            email,
+            name: fullName || `${firstName} ${lastName}`,
             phone,
             country_code: countryCode,
             employment_status: employmentStatus,
@@ -60,6 +61,7 @@ function createApp({
             enquiry_source: 'brocamp leads malayalam',
             enquiry_source_2: 'join.brototype.com'
         };
+        if (!fullName) lead.email = email;
 
         const ref = readText(fields.tracking?.ref, 255);
         if (ref) lead.enquiry_source_3 = ref;
