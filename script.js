@@ -20,7 +20,7 @@ backgroundOptions.forEach(option => {
         statsNumber.textContent = `≈ ${placementFormat.format(count)}`;
         statsLabel.textContent = option.id === 'btn-it'
             ? 'Brocamp students placed from an IT background'
-            : 'Brocamp students placed from a non-IT background';
+            : 'Brocamp students placed from a non\u2011IT background';
         placementResult.hidden = false;
     });
 });
