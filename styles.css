@@ -315,76 +315,83 @@ ul {
 }
 
 .hero-subtitle {
+    max-width: 500px;
+    text-align: center;
+}
+
+.hero-subtitle h2 {
+    margin-bottom: 6px;
+    font-size: clamp(1.25rem, calc(1rem + 0.8vw), 1.65rem);
     font-weight: 600;
-    font-size: 1rem;
-    color: #f9fafb;
+    line-height: 1.2;
+}
+
+.hero-subtitle p {
+    max-width: 37ch;
+    margin: 0 auto;
+    color: #b5b5b5;
+    line-height: 1.45;
 }
 
 .background-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
-    margin-top: 10px;
+    gap: 12px;
+    margin-top: 16px;
     width: 100%;
-    /* Fill available space */
     max-width: 500px;
-    /* Match stats card width */
 }
 
 .bg-option {
-    min-height: 48px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    opacity: 0.95;
-    font: inherit;
-    line-height: 1.25;
-    position: relative;
     display: flex;
-    align-items: center;
-    justify-content: center;
     flex: 1 1 8rem;
     min-width: 0;
-    gap: 12px;
-    padding: 0 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.bg-option .indicator {
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 3px;
-    background: transparent;
-    transition: all 0.2s ease;
-}
-
-.bg-option .text {
-    font-size: 0.875rem;
-    font-weight: 500;
+    min-height: 66px;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    border: 1px solid #505050;
+    border-radius: 14px;
+    background: #292929;
     color: #fff;
+    font: inherit;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .bg-option:hover {
-    transform: translateY(-2px);
-    opacity: 0.9;
-    border-color: rgba(255, 255, 255, 0.3);
+    background-color: #333;
+    border-color: #767676;
 }
 
-.bg-option.active {
-    opacity: 1;
-    background: rgba(255, 0, 0, 0.05);
-    /* Subtle red tint for active context */
-    border-color: rgba(255, 0, 0, 0.3);
+.bg-option .indicator {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid #9c9c9c;
+    border-radius: 5px;
 }
 
-.bg-option.active .indicator {
-    background-color: #FF4500;
-    /* Red/Orange indicator */
-    border-color: #FF4500;
-    box-shadow: 0 0 6px rgba(255, 69, 0, 0.6);
+.bg-option[aria-pressed="true"] .indicator {
+    border-color: #ff3038;
+}
+
+.bg-option[aria-pressed="true"] .indicator::after {
+    content: '';
+    width: 60%;
+    height: 60%;
+    border-radius: 2px;
+    background: #ff3038;
+}
+
+.bg-option .text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 .stats-result {
@@ -393,53 +400,94 @@ ul {
 }
 
 .stats-card {
-    margin-top: 15px;
-    /* Full Dark Theme as requested */
-    /* User Requested Background and Blur */
-    background: transparent;
-    border: 1px solid transparent;
-    /* Reduced from 2px */
-    border-radius: 12.49px;
-    backdrop-filter: blur(4.53px);
-    box-shadow: none;
-
     position: relative;
     overflow: hidden;
-    transition: all 0.3s ease;
-
-    /* Golden Gradient Border with Darker Background */
-    background-image:
-        linear-gradient(115.06deg, rgba(255, 165, 0, 0.2) 0.82%, rgba(255, 165, 0, 0.2) 99.18%),
-        /* Orange Tint (Top) */
-        linear-gradient(#000, #000),
-        /* Dark Backing (Middle) */
-        linear-gradient(135deg, #ffd700, #b8860b, #ffd700);
-    /* Golden Border (Bottom) */
-    background-origin: border-box;
-    background-clip: padding-box, padding-box, border-box;
-
-    /* Centering */
+    margin-top: 18px;
+    padding: 16px 12px 18px;
+    border: 1px solid #805b20;
+    border-radius: 16px;
+    background: radial-gradient(ellipse at bottom, #251a0e, #111 72%);
+    box-shadow: 0 5px 24px rgb(180 106 8 / 12%);
+    color: #ffaf29;
     text-align: center;
-    padding: 6px 16px;
-    /* Reduced from 16px 24px */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
 }
 
+.stats-card::after {
+    content: '';
+    position: absolute;
+    inset: auto 28% 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #ffcc52, #ff9700, transparent);
+    box-shadow: 0 0 16px 3px rgb(255 165 29 / 32%);
+}
 
+.stats-heading {
+    color: #d8dce2;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
 
-/* Update visual elements for default state (Orange) */
 .stats-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.26em;
+    margin: 4px 0 6px;
     font-size: var(--type-result);
-    font-weight: 800;
-    color: rgba(255, 165, 0, 1);
-    /* User requested orange */
-    line-height: 1.2;
-    margin-bottom: 4px;
-    letter-spacing: -1px;
-    text-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.stats-ratio,
+#stats-total {
+    color: #d99a31;
+}
+
+.stats-laurel {
+    position: relative;
+    flex: 0 0 0.55em;
+    height: 1.15em;
+    border-left: 1px solid #dca32a;
+    border-radius: 55%;
+    transform: rotate(-18deg);
+}
+
+.stats-laurel:last-child {
+    transform: scaleX(-1) rotate(-18deg);
+}
+
+.stats-laurel::before,
+.stats-laurel::after {
+    content: '';
+    position: absolute;
+    width: 0.17em;
+    height: 0.29em;
+    border-radius: 80% 0 80% 0;
+    background: #f5bf45;
+}
+
+.stats-laurel::before {
+    top: 0.11em;
+    left: -0.18em;
+    box-shadow: -0.06em 0.29em #dda62f, 0.03em 0.57em #c68e25;
+    transform: rotate(-25deg);
+}
+
+.stats-laurel::after {
+    top: 0.18em;
+    left: 0.08em;
+    box-shadow: 0.15em 0.24em #dda62f, 0.39em 0.42em #c68e25;
+    transform: rotate(28deg);
+}
+
+.stats-label {
+    max-width: 36ch;
+    margin-inline: auto;
+    font-size: 0.9rem;
+    line-height: 1.35;
 }
 
 /* Form Section Redesign - Premium */
@@ -667,9 +715,25 @@ input:-webkit-autofill:active {
 .hero-btn {
     width: 100%;
     max-width: 500px;
-    min-height: 50px;
-    padding: 8px 14px;
-    margin: 14px 0 0;
+    min-height: 60px;
+    gap: 0.6em;
+    padding: 12px 14px;
+    margin: 16px 0 0;
+    border-radius: 14px;
+    background: #e50914;
+    box-shadow: 0 9px 25px rgb(229 9 20 / 25%);
+    font-weight: 700;
+}
+
+.hero-btn:hover {
+    background: #c80913;
+    box-shadow: 0 10px 28px rgb(229 9 20 / 35%);
+}
+
+.hero-cta-arrow {
+    flex: 0 0 auto;
+    font-size: 1.25em;
+    line-height: 1;
 }
 
 /* Visual Side (Left) - Placeholder */
@@ -963,20 +1027,10 @@ input:-webkit-autofill:active {
 
     .background-options {
         order: -3;
-        gap: 10px;
-    }
-
-    .bg-option {
-        padding: 0 8px;
-        gap: 6px;
     }
 
     .stats-result {
         order: -2;
-    }
-
-    .stats-card {
-        padding: 10px 16px;
     }
 }
 

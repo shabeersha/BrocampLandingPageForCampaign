@@ -88,26 +88,36 @@
                 <h1>Launch your software engineering career with Brocamp</h1>
                 <p class="hero-description">Train for 12 months with hands-on projects and dedicated placement support. Brocamp welcomes
                     beginners from IT and non-IT backgrounds, with in-house and online learning options.</p>
-                <div class="hero-subtitle">What’s your background?</div>
-                <div class="background-options">
-                    <button type="button" class="bg-option" id="btn-it" data-share="29.5"
-                        aria-pressed="false" aria-controls="placement-result">
-                        <span class="indicator"></span>
-                        <span class="text">IT background</span>
-                    </button>
+                <div class="hero-subtitle">
+                    <h2 id="background-question">What’s Your Background?</h2>
+                    <p id="background-instructions">Select your background to see how many students like you have been placed.</p>
+                </div>
+                <div class="background-options" role="group" aria-labelledby="background-question" aria-describedby="background-instructions">
                     <button type="button" class="bg-option" id="btn-non-it" data-share="70.5"
                         aria-pressed="false" aria-controls="placement-result">
-                        <span class="indicator"></span>
-                        <span class="text">Non-IT background</span>
+                        <span class="indicator" aria-hidden="true"></span>
+                        <span class="text">I’m from a non-IT background</span>
+                    </button>
+                    <button type="button" class="bg-option" id="btn-it" data-share="29.5"
+                        aria-pressed="false" aria-controls="placement-result">
+                        <span class="indicator" aria-hidden="true"></span>
+                        <span class="text">I’m from an IT background</span>
                     </button>
                 </div>
                 <div class="stats-result" role="status">
                     <div class="stats-card" id="placement-result" hidden>
-                        <div class="stats-number" id="stats-number"></div>
+                        <p class="stats-heading">Students placed</p>
+                        <p class="stats-number">
+                            <span class="stats-laurel" aria-hidden="true"></span>
+                            <span id="stats-number"></span><span class="stats-ratio">/</span><span id="stats-total"></span>
+                            <span class="stats-laurel" aria-hidden="true"></span>
+                        </p>
                         <div class="stats-label" id="stats-label"></div>
                     </div>
                 </div>
-                <a href="#enquiry" class="btn-primary btn-submit hero-btn">Show Me A Career Path</a>
+                <a href="#enquiry" class="btn-primary btn-submit hero-btn">
+                    Show Me A Career Path <span class="hero-cta-arrow" aria-hidden="true">→</span>
+                </a>
             </div>
             <div class="hero-image">
                 <img src="No.1 Award.webp" alt="Brototype receiving the 2025 24 News Business Award for IT training in Kerala"
