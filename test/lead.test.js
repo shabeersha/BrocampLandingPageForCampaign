@@ -64,8 +64,8 @@ test('campaign form validation and SalesMax delivery', async () => {
         assert.equal(Object.hasOwn(deliveries[1].data[0], 'enquiry_source_3'), false);
 
         assert.equal((await fetch(`${base}/.env`)).status, 404);
-        assert.equal((await fetch(`${base}/Brocamp%20overview.webp`)).status, 200);
-        assert.equal((await fetch(`${base}/Videos/Video1.webp`)).status, 200);
+        assert.equal((await fetch(`${base}/images/Brocamp%20overview.webp`)).status, 200);
+        assert.equal((await fetch(`${base}/images/Video1.webp`)).status, 200);
         const video = await fetch(`${base}/Videos/Video1.mp4`, { headers: { Range: 'bytes=0-15' } });
         assert.equal(video.status, 206);
         assert.equal((await video.arrayBuffer()).byteLength, 16);
