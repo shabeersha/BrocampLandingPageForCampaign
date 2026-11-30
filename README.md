@@ -4,4 +4,4 @@ Use Node.js 22 or newer. Run `npm ci`, then set `SALESMAX_LEADS_URL` in a local 
 
 Production needs a Node service for `POST /api/leads` on the same origin as the campaign page. Set `HOST` to the listening address required by the host and use its assigned `PORT`. The app serves the existing page and video URLs, and serves only allowlisted assets. Configure the SalesMax URL as a server secret.
 
-The forms carry campaign parameters and the referring hostname to the CRM. The server derives the source from these signals, and `SALESMAX_ENQUIRY_SOURCE` can override the primary CRM source when the integration requires a fixed routing value.
+The server sends SalesMax one lead per request in `{ "update": true, "data": [...] }`. Both forms use `brocamp leads malayalam` as `enquiry_source` and `join.brototype.com` as `enquiry_source_2`. The `ref` query parameter supplies `enquiry_source_3`. The server includes it and `utm_source`, `utm_medium`, `utm_campaign`, and `fbclid` only when the respective query parameters have values.

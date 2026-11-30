@@ -11,34 +11,8 @@ function readText(value, limit) {
     return typeof value === 'string' ? value.trim().slice(0, limit) : '';
 }
 
-function getTracking(fields) {
-    return Object.fromEntries(Object.entries(fields || {})
-        .filter(([key, value]) =>
-            typeof value === 'string' &&
-            (/^utm_[a-z0-9_]{1,48}$/.test(key) || ['ref', 'referrer_host', 'fbclid', 'gclid'].includes(key)))
-        .map(([key, value]) => [key, readText(value, 255)])
-        .filter(([, value]) => value));
-}
-
-function getLeadSource(tracking) {
-    const source = (tracking.utm_source || '').toLowerCase();
-    const medium = (tracking.utm_medium || '').toLowerCase().replace(/[- ]/g, '_');
-    const referrer = tracking.referrer_host || '';
-    const meta = /^(facebook|instagram|meta|fb|ig|msg|an)$/.test(source) ||
-        /(^|\.)(facebook|instagram)\.com$/.test(referrer);
-    const paid = /^paid(?:_|$)|^(cpc|cpm|ppc|sem)$/.test(medium);
-
-    if (paid || tracking.gclid) return (meta || (paid && tracking.fbclid)) ? 'meta-paid' : 'paid';
-    if (medium === 'organic' || /(^|\.)(google\.(com|co\.in|co\.uk)|bing\.com|search\.yahoo\.com|duckduckgo\.com)$/.test(referrer)) {
-        return 'organic-search';
-    }
-    if (meta || medium === 'social') return 'social';
-    return source || referrer ? 'referral' : 'direct';
-}
-
 function createApp({
     salesmaxUrl = process.env.SALESMAX_LEADS_URL,
-    enquirySource = process.env.SALESMAX_ENQUIRY_SOURCE,
     deliver = fetch
 } = {}) {
     const app = express();
@@ -76,27 +50,31 @@ function createApp({
             return res.status(503).json({ ok: false, message: 'Enquiries are temporarily unavailable.' });
         }
 
-        const tracking = getTracking(fields.tracking);
-        const source = getLeadSource(tracking);
-        const payload = {
+        const lead = {
             name: `${firstName} ${lastName}`,
             email,
             phone,
             country_code: countryCode,
             employment_status: employmentStatus,
             language,
-            enquiry_source: enquirySource || source,
-            enquiry_source_2: tracking.utm_source || tracking.referrer_host || source,
-            enquiry_source_3: 'brocamp-direct-lead',
-            ...tracking
+            enquiry_source: 'brocamp leads malayalam',
+            enquiry_source_2: 'join.brototype.com'
         };
+
+        const ref = readText(fields.tracking?.ref, 255);
+        if (ref) lead.enquiry_source_3 = ref;
+
+        for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'fbclid']) {
+            const value = readText(fields.tracking?.[key], 255);
+            if (value) lead[key] = value;
+        }
 
         try {
             const response = await deliver(salesmaxUrl, {
                 method: 'POST',
                 redirect: 'error',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({ update: true, data: [lead] }),
                 signal: AbortSignal.timeout(10000)
             });
 

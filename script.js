@@ -94,11 +94,9 @@ if (heroBtn) {
 
 // Lead capture for the inline and popup forms
 const campaignParams = new URLSearchParams(window.location.search);
-const tracking = Object.fromEntries([...campaignParams].filter(([key]) =>
-    /^utm_[a-z0-9_]+$/.test(key) || ['fbclid', 'gclid', 'ref'].includes(key)
+const tracking = Object.fromEntries([...campaignParams].filter(([key, value]) =>
+    ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'fbclid'].includes(key) && value.trim()
 ));
-const referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
-if (referrerHost !== window.location.hostname) tracking.referrer_host = referrerHost;
 
 document.querySelectorAll('#leadForm, #popupForm').forEach(form => {
     const phoneInput = form.elements.namedItem('phone');
