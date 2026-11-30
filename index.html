@@ -119,8 +119,8 @@
                         <div class="stats-label" id="stats-label"></div>
                     </div>
                 </div>
-                <a href="#enquiry" class="btn-primary btn-submit hero-btn">
-                    Show Me A Career Path <span class="hero-cta-arrow" aria-hidden="true">→</span>
+                <a href="#enquiry" class="btn-primary btn-submit hero-btn" data-enquiry-trigger>
+                    Show Me A Career Path <span class="cta-arrow" aria-hidden="true">→</span>
                 </a>
             </div>
             <div class="hero-image">
@@ -351,7 +351,7 @@
     <section class="success-stories-section">
         <div class="container">
             <h2 class="section-title">Success Stories</h2>
-            <div class="carousel-container">
+            <div class="carousel-container" data-stories-reveal>
                 <div class="carousel-track-container">
                     <ul class="carousel-track">
                         <li class="carousel-slide">
@@ -412,7 +412,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="carousel-container second-row">
+            <div class="carousel-container" data-stories-reveal>
                 <div class="carousel-track-container">
                     <ul class="carousel-track">
                         <!-- Row 2: Success Story 6 -->
@@ -477,6 +477,11 @@
                         </li>
                     </ul>
                 </div>
+            </div>
+            <div class="stories-cta" data-stories-reveal>
+                <a href="#enquiry" class="btn-primary btn-submit stories-cta-button" data-enquiry-trigger>
+                    Talk to a Career Expert <span class="cta-arrow" aria-hidden="true">→</span>
+                </a>
             </div>
         </div>
     </section>

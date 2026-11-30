@@ -26,13 +26,14 @@ backgroundOptions.forEach(option => {
 });
 
 const leadDialog = document.getElementById('leadDialog');
-const heroButton = document.querySelector('.hero-btn');
 if (typeof leadDialog?.showModal === 'function') {
-    heroButton.setAttribute('aria-haspopup', 'dialog');
-    heroButton.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        leadDialog.showModal();
+    document.querySelectorAll('[data-enquiry-trigger]').forEach(link => {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            leadDialog.showModal();
+        });
     });
     leadDialog.querySelector('.close-btn-new').addEventListener('click', () => leadDialog.close());
     leadDialog.addEventListener('click', event => {
@@ -161,3 +162,15 @@ storyVideos.forEach(video => {
     });
     videoObserver?.observe(video);
 });
+
+if (typeof IntersectionObserver === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const storiesObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('stories-entrance');
+            storiesObserver.unobserve(entry.target);
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('[data-stories-reveal]').forEach(element => storiesObserver.observe(element));
+}
