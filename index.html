@@ -44,14 +44,14 @@
             src="https://www.facebook.com/tr?id=1258837906074179&amp;ev=PageView&amp;noscript=1"></noscript>
 
     <!-- Navigation Bar -->
-    <nav class="brototype-navbar" id="mainNav">
+    <nav class="brototype-navbar" aria-label="Main navigation">
         <div class="container nav-wrapper">
             <div class="nav-left">
                 <a href="#" class="nav-logo">
                     <img src="https://website-main.blr1.cdn.digitaloceanspaces.com/assets/brototype_brother_logo.svg"
                         alt="Brototype" width="654" height="170">
                 </a>
-                <a href="tel:+917034395811" class="nav-phone-link">
+                <a href="tel:+917034395811" class="nav-phone-link" aria-label="Call Brototype at +91 7034 395 811">
                     <svg class="phone-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
 
                         <path
@@ -63,15 +63,13 @@
                 </a>
             </div>
 
-            <div class="nav-menu" id="navMenu">
-            </div>
-
             <div class="nav-actions">
                 <a href="https://www.brototype.com/brocamp/" class="btn-about">About Brocamp</a>
             </div>
         </div>
     </nav>
 
+<main>
     <!-- Hero Section -->
     <header class="hero">
         <div class="container hero-content">
@@ -90,20 +88,21 @@
                 <h1>Launch your software engineering career with Brocamp</h1>
                 <p>Train for 12 months with hands-on projects and dedicated placement support. Brocamp welcomes
                     beginners from IT and non-IT backgrounds, with in-house and online learning options.</p>
+                <a href="#enquiry" class="btn-primary btn-submit hero-btn">Show Me A Career Path</a>
                 <div class="hero-subtitle">What’s your background?</div>
                 <div class="background-options">
-                    <div class="bg-option" id="btn-it">
+                    <button type="button" class="bg-option" id="btn-it" aria-pressed="false">
                         <span class="indicator"></span>
-                        <span class="text">I'm from an <br class="mobile-break"> IT background</span>
-                    </div>
-                    <div class="bg-option active" id="btn-non-it">
+                        <span class="text">IT background</span>
+                    </button>
+                    <button type="button" class="bg-option active" id="btn-non-it" aria-pressed="true">
                         <span class="indicator"></span>
-                        <span class="text">I'm from non <br class="mobile-break"> IT background</span>
-                    </div>
+                        <span class="text">Non-IT background</span>
+                    </button>
                 </div>
 
                 <!-- Dynamic Stats Card -->
-                <div class="stats-card" id="stats-card">
+                <div class="stats-card" aria-live="polite">
                     <div class="stats-top-row">
                         <div class="stats-content">
                             <div class="stats-number" id="stats-number">70.5%</div>
@@ -112,8 +111,6 @@
 
                     </div>
                 </div>
-                <!-- Hero CTA Button -->
-                <button class="btn-primary btn-submit hero-btn">Show Me A Career Path</button>
             </div>
             <div class="hero-image">
                 <img src="No.1 Award.webp" alt="Brototype receiving the 2025 24 News Business Award for IT training in Kerala"
@@ -127,14 +124,16 @@
     <section class="video-section">
         <div class="container">
             <div class="video-content-wrapper">
-                <div class="video-wrapper">
-                    <iframe class="youtube-frame" width="996" height="560"
-                        src="https://www.youtube.com/embed/3YNspKWK_5A" title="What is Brocamp" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+                <div>
+                    <div class="video-wrapper">
+                        <a class="overview-video" href="https://www.youtube.com/watch?v=3YNspKWK_5A" aria-label="Play What is Brocamp?">
+                            <img src="Brocamp overview.webp" alt="" width="960" height="540" loading="lazy">
+                            <span class="overview-play" aria-hidden="true">▶</span>
+                        </a>
+                    </div>
                 </div>
                 <div class="video-content-text">
-                    <h2>Do You Want To Know <br>How They Built <br>Their Career? <br><span>Watch This Video</span></h2>
+                    <h2>What is Brocamp?</h2>
                     <ul class="video-features">
                         <li>
                             <span class="check-icon">✓</span>
@@ -158,12 +157,11 @@
         </div>
     </section>
 
-    <!-- Contact Form Image Section -->
     <!-- Contact Form Section -->
-    <section class="form-section">
+    <section class="form-section" id="enquiry">
         <div class="container form-wrapper">
             <div class="form-visual">
-                <h2 class="moved-headline">Talk To Our Career Experts To Help You Find A Suitable Career Path</h2>
+                <h2 class="moved-headline">Talk to a Brocamp career expert</h2>
                 <div class="hub-image-wrapper">
                     <img src="Hub image.webp" alt="Brototype Hub" class="hub-image" width="532" height="511"
                         loading="lazy">
@@ -175,16 +173,17 @@
                     <input type="hidden" name="language" value="malayalam">
 
                     <div class="form-group">
-                        <input type="text" placeholder="Name" name="name" autocomplete="name" maxlength="160" required
-                            aria-label="Name">
+                        <label for="leadName">Name</label>
+                        <input type="text" id="leadName" name="name" autocomplete="name" maxlength="160" required>
                     </div>
                     <div class="form-group">
-                        <input type="tel" placeholder="Contact Number" name="phone" id="phone" required
-                            aria-label="Contact Number">
+                        <label for="phone">Contact Number</label>
+                        <input type="tel" autocomplete="tel-national" name="phone" id="phone" required>
                     </div>
                     <div class="form-group">
-                        <select name="employment_status" id="background" required aria-label="Employment Status">
-                            <option value="" disabled selected>Employment Status</option>
+                        <label for="background">Employment Status</label>
+                        <select name="employment_status" id="background" required>
+                            <option value="" disabled selected>Choose an option</option>
                             <option value="Student">Student</option>
                             <option value="Fresher">Fresher</option>
                             <option value="Employed">Employed</option>
@@ -200,7 +199,7 @@
                             <a href="https://www.brototype.com/privacypolicy/" target="_blank" rel="noopener">Privacy Policy</a>.
                         </span>
                     </div>
-                    <button type="submit" class="btn-primary btn-submit">Talk To Our Career Expert</button>
+                    <button type="submit" class="btn-primary btn-submit">Request a Callback</button>
                     <p class="form-feedback" role="status"></p>
                 </form>
             </div>
@@ -213,20 +212,20 @@
             <h2>Our <span>Programs</span></h2>
             <div class="carousel-wrapper">
                 <div class="carousel-nav">
-                    <button class="nav-btn prev" aria-label="Previous Slide">
+                    <button class="nav-btn prev" type="button" aria-label="Previous program" aria-controls="programList">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                             stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="15 18 9 12 15 6"></polyline>
                         </svg>
                     </button>
-                    <button class="nav-btn next" aria-label="Next Slide">
+                    <button class="nav-btn next" type="button" aria-label="Next program" aria-controls="programList">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                             stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="9 18 15 12 9 6"></polyline>
                         </svg>
                     </button>
                 </div>
-                <div class="course-grid">
+                <div class="course-grid" id="programList">
                     <!-- 1. Web Development -->
                     <div class="course-card">
                         <div class="meta">Duration: 1 Year</div>
@@ -332,117 +331,59 @@
             <div class="carousel-container">
                 <div class="carousel-track-container">
                     <ul class="carousel-track">
-                        <!-- Original Set -->
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video1.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video1.mp4" poster="Videos/Video1.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 1"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 1">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video2.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video2.mp4" poster="Videos/Video2.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 2"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 2">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video3.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video3.mp4" poster="Videos/Video3.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 3"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 3">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video4.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video4.mp4" poster="Videos/Video4.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 4"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 4">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video5.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video5.mp4" poster="Videos/Video5.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 5"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 5">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Duplicated Set for Infinite Scroll -->
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video1.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video2.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video3.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video4.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video5.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                     </ul>
@@ -450,122 +391,65 @@
             </div>
             <div class="carousel-container second-row">
                 <div class="carousel-track-container">
-                    <ul class="carousel-track reverse-track">
+                    <ul class="carousel-track">
                         <!-- Row 2: Success Story 6 -->
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video6.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video6.mp4" poster="Videos/Video6.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 6"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 6">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <!-- Row 2: Success Story 7 -->
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video7.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video7.mp4" poster="Videos/Video7.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 7"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 7">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <!-- Row 2: Success Story 8 -->
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video8.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video8.mp4" poster="Videos/Video8.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 8"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 8">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <!-- Row 2: Success Story 9 -->
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video9.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video9.mp4" poster="Videos/Video9.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 9"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 9">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                         <!-- Row 2: Success Story 10 -->
                         <li class="carousel-slide">
                             <div class="story-card video-facade-card">
-                                <video src="Videos/Video10.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
+                                <video src="Videos/Video10.mp4" poster="Videos/Video10.webp"
+                                    class="story-thumb-video" playsinline preload="none" aria-label="Brocamp testimonial 10"></video>
+                                <button type="button" class="play-button-small" aria-label="Play testimonial 10">
                                     <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
                                     </svg>
-                                </div>
-                            </div>
-                        </li>
-
-                        <!-- Duplicated Set for Infinite Scroll (Row 2) -->
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video6.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video7.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video8.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video9.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="story-card video-facade-card">
-                                <video src="Videos/Video10.mp4#t=0.01" class="story-thumb-video" muted playsinline
-                                    preload="metadata"></video>
-                                <div class="play-button-small">
-                                    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor">
-                                        <path d="M8 5v14l11-7z" />
-                                    </svg>
-                                </div>
+                                </button>
                             </div>
                         </li>
                     </ul>
@@ -573,6 +457,8 @@
             </div>
         </div>
     </section>
+
+</main>
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -616,35 +502,24 @@
         </div>
     </footer>
 
-    <!-- Scroll Popup Modal -->
-    <div id="scrollPopup" class="popup-modal">
+    <!-- Career enquiry dialog -->
+    <dialog id="leadDialog" class="popup-modal" aria-labelledby="leadDialogTitle">
         <div class="popup-content-new">
-            <span class="close-btn-new">&times;</span>
+            <button type="button" class="close-btn-new" aria-label="Close enquiry form">&times;</button>
             <div class="popup-header-new">
-                <h3>Talk to our career experts to help you find a <span>suitable career path</span></h3>
+                <h3 id="leadDialogTitle">Talk to a Brocamp career expert</h3>
             </div>
             <form class="contact-form-new" id="popupForm" action="/api/leads" method="POST">
                 <input type="text" name="company_website" hidden tabindex="-1" autocomplete="off">
 
-                <div class="form-row-new">
-                    <div class="form-group-new">
-                        <label for="popFN">First Name</label>
-                        <input type="text" name="first_name" id="popFN" required>
-                    </div>
-                    <div class="form-group-new">
-                        <label for="popLN">Last Name</label>
-                        <input type="text" name="last_name" id="popLN" required>
-                    </div>
-                </div>
-
                 <div class="form-group-new">
-                    <label for="popEmail">Email</label>
-                    <input type="email" name="email" id="popEmail" required>
+                    <label for="popName">Name</label>
+                    <input type="text" name="name" id="popName" autocomplete="name" maxlength="160" required>
                 </div>
 
                 <div class="form-group-new">
                     <label for="popupPhoneNew">Contact Number</label>
-                    <input type="tel" name="phone" id="popupPhoneNew" required>
+                    <input type="tel" name="phone" id="popupPhoneNew" autocomplete="tel-national" required>
                 </div>
 
                 <div class="form-group-new">
@@ -666,12 +541,22 @@
                     </select>
                 </div>
 
-                <button type="submit" class="btn-submit-new">TALK TO OUR CAREER EXPERT</button>
+                <div class="form-consent">
+                    <input type="checkbox" id="popupAgreement" name="privacy_agreement" value="yes" required
+                        aria-labelledby="popupAgreementText">
+                    <span id="popupAgreementText">
+                        <label for="popupAgreement">I agree to the</label>
+                        <a href="https://www.brototype.com/termsandconditions" target="_blank" rel="noopener">Terms and Conditions</a>
+                        and acknowledge the
+                        <a href="https://www.brototype.com/privacypolicy/" target="_blank" rel="noopener">Privacy Policy</a>.
+                    </span>
+                </div>
+                <button type="submit" class="btn-submit-new">Request a Callback</button>
                 <p class="form-feedback" role="status"></p>
 
             </form>
         </div>
-    </div>
+    </dialog>
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/917034395811?text=Hello!%20I%E2%80%99m%20excited%20to%20start%20learning%20coding.%20Can%20you%20guide%20me%3F"
         class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
@@ -681,7 +566,6 @@
         </svg>
     </a>
 
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js" defer></script>
     <script src="script.js" defer></script>
 </body>

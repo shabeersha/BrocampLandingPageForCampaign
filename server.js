@@ -18,10 +18,11 @@ function createApp({
     const app = express();
     app.disable('x-powered-by');
 
-    const assets = new Set(['index.html', 'styles.css', 'script.js', 'logo.webp', 'No.1 Award.webp', 'Hub image.webp']);
+    const assets = new Set(['index.html', 'styles.css', 'script.js', 'logo.webp', 'No.1 Award.webp', 'Hub image.webp',
+        'Brocamp overview.webp']);
     app.get(/^\/(.*)$/, (req, res, next) => {
         const asset = req.params[0] || 'index.html';
-        if (assets.has(asset) || /^Videos\/Video(?:[1-9]|10)\.mp4$/.test(asset)) {
+        if (assets.has(asset) || /^Videos\/Video(?:[1-9]|10)\.(?:mp4|webp)$/.test(asset)) {
             return res.sendFile(asset, { root: __dirname });
         }
         next();
