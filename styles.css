@@ -2106,12 +2106,11 @@ h2 {
     color: #fca311;
 }
 
-.logo-text {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: 0.5px;
-    font-family: 'Outfit', sans-serif;
+.nav-logo img {
+    display: block;
+    width: 170px;
+    max-width: 100%;
+    height: auto;
 }
 
 .nav-menu {
@@ -2328,10 +2327,6 @@ h2 {
         margin-right: 30px;
         /* Space for close button */
     }
-}
-
-.logo-text {
-    font-size: 1rem !important;
 }
 
 .phone-icon {
