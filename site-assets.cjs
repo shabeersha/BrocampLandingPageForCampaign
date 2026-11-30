@@ -7,7 +7,7 @@ const images = [
 ];
 
 module.exports = new Set([
-    'index.html', 'styles.css', 'script.js',
+    'index.html', 'styles/styles.css', 'script.js',
     ...images.map(name => `images/${name}`),
     ...videoNames.map(name => `Videos/${name}.mp4`)
 ]);
