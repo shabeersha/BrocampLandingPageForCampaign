@@ -1,3 +1,6 @@
+const copyrightYear = document.getElementById('copyrightYear');
+if (copyrightYear) copyrightYear.textContent = ` ${new Date().getFullYear()}`;
+
 // Background Selection Logic
 const btnIT = document.getElementById('btn-it');
 const btnNonIT = document.getElementById('btn-non-it');
