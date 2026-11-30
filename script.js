@@ -17,7 +17,7 @@ backgroundOptions.forEach(option => {
         });
         // The published percentages are rounded, so the counts are approximate.
         const count = Math.round(placementTotal * Number(option.dataset.share) / 100);
-        statsNumber.textContent = `≈ ${placementFormat.format(count)}`;
+        statsNumber.textContent = placementFormat.format(count);
         statsLabel.textContent = option.id === 'btn-it'
             ? 'Brocamp students placed from an IT background'
             : 'Brocamp students placed from a non\u2011IT background';
