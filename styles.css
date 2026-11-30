@@ -662,6 +662,10 @@ input:-webkit-autofill:active {
     margin: 0 0 22px;
 }
 
+.hero-btn-mobile {
+    display: none;
+}
+
 /* Visual Side (Left) - Placeholder */
 .form-visual {
     flex: 0.8;
@@ -896,12 +900,47 @@ input:-webkit-autofill:active {
 
     .hero-content {
         grid-template-columns: minmax(0, 1fr);
-        gap: 24px;
+        gap: 16px;
+    }
+
+    .hero-image {
+        order: -1;
     }
 
     .hero-image img {
-        max-width: min(100%, 320px);
+        max-width: clamp(180px, 54vw, 260px);
         border-radius: 12px;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        order: -5;
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+        order: -4;
+    }
+
+    .hero-btn-desktop {
+        display: none;
+    }
+
+    .hero-btn-mobile {
+        display: flex;
+        order: -2;
+        margin: 14px 0 0;
+    }
+
+    .hero-text .placement-header {
+        margin: 16px 0 12px;
     }
 
     .placement-header .placement-number {
@@ -914,6 +953,7 @@ input:-webkit-autofill:active {
     }
 
     .background-options {
+        order: -3;
         gap: 10px;
     }
 
@@ -923,6 +963,7 @@ input:-webkit-autofill:active {
     }
 
     .stats-card {
+        order: -1;
         padding: 10px 16px;
     }
 
