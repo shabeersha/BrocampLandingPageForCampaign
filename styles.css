@@ -2004,6 +2004,28 @@ h2 {
     animation-direction: reverse;
 }
 
+.form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.form-consent input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: #a62a2a;
+}
+
+.form-consent a {
+    color: #fff;
+    text-decoration: underline;
+}
+
 .form-feedback {
     color: #fff;
     margin: 12px 0 0;

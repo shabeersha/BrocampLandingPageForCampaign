@@ -48,6 +48,10 @@ function createApp({
             return res.status(422).json({ ok: false, message: 'Check your contact details and try again.' });
         }
 
+        if (fullName && fields.privacy_agreement !== 'yes') {
+            return res.status(422).json({ ok: false, message: 'Please agree to the Terms and Conditions and acknowledge the Privacy Policy.' });
+        }
+
         if (!salesmaxUrl) {
             return res.status(503).json({ ok: false, message: 'Enquiries are temporarily unavailable.' });
         }
