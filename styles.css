@@ -14,9 +14,14 @@
     --border-radius: 8px;
     /* Updated radius */
     --container-width: 1200px;
+    --type-hero: clamp(1.65rem, calc(1.11rem + 2.45vw), 2.95rem);
+    --type-section: clamp(1.8rem, calc(1.38rem + 1.5vw), 2.5rem);
+    --type-result: clamp(1.35rem, calc(1.04rem + 1.2vw), 1.9rem);
+    --type-navigation: clamp(0.8rem, calc(0.73rem + 0.35vw), 1rem);
 }
 
 html {
+    font-size: clamp(1rem, calc(0.96rem + 0.22vw), 1.125rem);
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
 }
@@ -33,6 +38,10 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
 }
 
 a {
@@ -292,7 +301,7 @@ ul {
 }
 
 .hero-text h1 {
-    font-size: clamp(2rem, 3.3vw, 3.25rem);
+    font-size: var(--type-hero);
     line-height: 1.08;
     margin-bottom: 16px;
     text-wrap: balance;
@@ -313,6 +322,7 @@ ul {
 
 .background-options {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     margin-top: 10px;
     width: 100%;
@@ -322,18 +332,18 @@ ul {
 }
 
 .bg-option {
-    height: 48px;
+    min-height: 48px;
     cursor: pointer;
     transition: all 0.2s ease;
     opacity: 0.95;
     font: inherit;
+    line-height: 1.25;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Center content */
-    flex: 1;
-    /* Equal width */
+    flex: 1 1 8rem;
+    min-width: 0;
     gap: 12px;
     padding: 0 16px;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -342,6 +352,7 @@ ul {
 }
 
 .bg-option .indicator {
+    flex: 0 0 auto;
     width: 16px;
     height: 16px;
     border: 1px solid rgba(255, 255, 255, 0.4);
@@ -351,10 +362,9 @@ ul {
 }
 
 .bg-option .text {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     color: #fff;
-    white-space: nowrap;
 }
 
 .bg-option:hover {
@@ -422,7 +432,7 @@ ul {
 
 /* Update visual elements for default state (Orange) */
 .stats-number {
-    font-size: 32px;
+    font-size: var(--type-result);
     font-weight: 800;
     color: rgba(255, 165, 0, 1);
     /* User requested orange */
@@ -520,7 +530,7 @@ ul {
     color: #fff;
     font-size: 1.05rem;
     font-family: inherit;
-    transition: all 0.3s ease;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
     outline: none;
 }
 
@@ -579,11 +589,13 @@ input:-webkit-autofill:active {
 .btn-submit {
     width: 100%;
     /* Adapting 616px to fit container fluidly */
-    height: 55px;
+    min-height: 55px;
     margin-top: 20px;
     cursor: pointer;
     border: none;
     font-size: 1.1rem;
+    line-height: 1.25;
+    text-align: center;
     padding: 12px 20px;
     border-radius: 10px;
     /* 9.92px */
@@ -655,10 +667,8 @@ input:-webkit-autofill:active {
 .hero-btn {
     width: 100%;
     max-width: 500px;
-    height: 50px;
-    /* Reduced from 67px */
-    padding: 0;
-    /* Remove padding to ensure height stick */
+    min-height: 50px;
+    padding: 8px 14px;
     margin: 14px 0 0;
 }
 
@@ -783,7 +793,7 @@ input:-webkit-autofill:active {
 }
 
 .video-content-text h2 {
-    font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    font-size: var(--type-section);
     line-height: 1.15;
     margin-bottom: 18px;
     text-align: left;
@@ -838,7 +848,7 @@ input:-webkit-autofill:active {
 .placement-stats-text {
     margin-top: 25px;
     max-width: 508px;
-    font-size: 18px;
+    font-size: 1.125rem;
     color: var(--desc-color);
     background: var(--card-surface);
     padding: 20px;
@@ -850,7 +860,7 @@ input:-webkit-autofill:active {
 .highlight-text {
     color: var(--primary-color);
     font-weight: 700;
-    font-size: 24px;
+    font-size: 1.5rem;
 }
 
 .hidden {
@@ -917,7 +927,6 @@ input:-webkit-autofill:active {
 
     .hero-text h1 {
         order: -5;
-        font-size: clamp(1.6rem, 6vw, 2.4rem);
         margin-bottom: 14px;
     }
 
@@ -951,14 +960,10 @@ input:-webkit-autofill:active {
     .stats-card {
         padding: 10px 16px;
     }
-
-    .stats-number {
-        font-size: 1.35rem;
-    }
 }
 
 h2 {
-    font-size: 2.5rem;
+    font-size: var(--type-section);
     text-align: center;
     margin-bottom: 50px;
 }
@@ -1055,12 +1060,12 @@ h2 {
 .placement-header {
     width: 100%;
     max-width: 465px;
-    height: 52px;
+    min-height: 52px;
     margin-bottom: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 12px;
+    padding: 8px 12px;
     background: linear-gradient(115.06deg, rgba(255, 165, 0, 0.2) 0.82%, rgba(255, 165, 0, 0.2) 99.18%);
     border: 0.84px solid transparent;
     border-radius: 53.06px;
@@ -1095,7 +1100,6 @@ h2 {
     letter-spacing: 0.5px;
     position: relative;
     z-index: 1;
-    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -1117,7 +1121,6 @@ h2 {
     letter-spacing: 0.5px;
     position: relative;
     z-index: 1;
-    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -1126,6 +1129,7 @@ h2 {
 .placement-number {
     font-size: 1rem;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .placement-text {
@@ -1170,7 +1174,7 @@ h2 {
 }
 
 .meta {
-    font-size: 12px;
+    font-size: 0.75rem;
     color: var(--text-secondary);
     letter-spacing: 0.5px;
     margin-bottom: 5px;
@@ -1288,6 +1292,7 @@ body:has(.popup-modal[open]) {
     color: #333;
     font: inherit;
     font-size: 1.5rem;
+    line-height: 1;
     cursor: pointer;
 }
 
@@ -1341,7 +1346,7 @@ body:has(.popup-modal[open]) {
     padding: 10px 12px;
     border: 1px solid #ddd;
     border-radius: 6px;
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: #333;
     background: #fff;
     outline: none;
@@ -1762,7 +1767,7 @@ body:has(.popup-modal[open]) {
     text-decoration: none;
     transition: all 0.3s ease;
     border: none;
-    font-size: 1rem;
+    font-size: var(--type-navigation);
 }
 
 .btn-about:hover {
@@ -1852,7 +1857,6 @@ body:has(.popup-modal[open]) {
         min-height: 44px;
         padding: 0 10px;
         white-space: nowrap;
-        font-size: 0.75rem;
     }
 }
 
@@ -1948,7 +1952,6 @@ body:has(.popup-modal[open]) {
 
     .courses h2,
     .section-title {
-        font-size: 2rem;
         margin-bottom: 24px;
     }
 
