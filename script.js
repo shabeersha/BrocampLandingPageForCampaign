@@ -2,9 +2,11 @@ const copyrightYear = document.getElementById('copyrightYear');
 if (copyrightYear) copyrightYear.textContent = ` ${new Date().getFullYear()}`;
 
 const backgroundOptions = document.querySelectorAll('.bg-option');
+const placementTotal = Number(document.getElementById('placement-total').value);
+const placementResult = document.getElementById('placement-result');
 const statsNumber = document.getElementById('stats-number');
 const statsLabel = document.getElementById('stats-label');
-const nonITStats = [statsNumber.textContent, statsLabel.textContent];
+const placementFormat = new Intl.NumberFormat('en-IN');
 
 backgroundOptions.forEach(option => {
     option.addEventListener('click', () => {
@@ -12,10 +14,13 @@ backgroundOptions.forEach(option => {
             button.classList.toggle('active', button === option);
             button.setAttribute('aria-pressed', String(button === option));
         });
-        const stats = option.id === 'btn-it'
-            ? ['29.5%', 'of placed Brocamp students came from an IT background']
-            : nonITStats;
-        [statsNumber.textContent, statsLabel.textContent] = stats;
+        // The published percentages are rounded, so the counts are approximate.
+        const count = Math.round(placementTotal * Number(option.dataset.share) / 100);
+        statsNumber.textContent = `About ${placementFormat.format(count)} of ${placementFormat.format(placementTotal)}`;
+        statsLabel.textContent = option.id === 'btn-it'
+            ? 'placed Brocamp students came from an IT background'
+            : 'placed Brocamp students came from a non-IT background';
+        placementResult.hidden = false;
     });
 });
 

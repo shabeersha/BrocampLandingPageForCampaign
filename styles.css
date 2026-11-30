@@ -377,13 +377,13 @@ ul {
     box-shadow: 0 0 6px rgba(255, 69, 0, 0.6);
 }
 
-/* Dynamic Stats Card - Pixel Perfect */
+.stats-result {
+    width: 100%;
+    max-width: 500px;
+}
+
 .stats-card {
     margin-top: 15px;
-    width: 100%;
-    /* Max width matched with hero button (500px) */
-    max-width: 500px;
-
     /* Full Dark Theme as requested */
     /* User Requested Background and Blur */
     background: transparent;
@@ -952,8 +952,11 @@ input:-webkit-autofill:active {
         gap: 6px;
     }
 
-    .stats-card {
+    .stats-result {
         order: -2;
+    }
+
+    .stats-card {
         padding: 10px 16px;
     }
 
