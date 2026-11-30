@@ -906,19 +906,36 @@ input:-webkit-autofill:active {
 
     .hero-content {
         grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
+        gap: 0;
     }
 
     .hero-image {
         order: -1;
+        margin-inline: -20px;
+    }
+
+    .hero-image::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, transparent 46%, rgb(0 0 0 / 28%) 65%, rgb(0 0 0 / 88%) 89%, var(--bg-color) 100%);
+        pointer-events: none;
     }
 
     .hero-image img {
-        max-width: clamp(180px, 54vw, 260px);
-        border-radius: 12px;
+        max-width: none;
+        height: min(112vw, 35rem);
+        object-fit: cover;
+        object-position: center top;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .hero-text {
+        position: relative;
+        z-index: 11;
+        margin-top: clamp(-104px, -21vw, -64px);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -928,6 +945,7 @@ input:-webkit-autofill:active {
     .hero-text h1 {
         order: -5;
         margin-bottom: 14px;
+        text-shadow: 0 2px 12px #000;
     }
 
     .hero-description,
