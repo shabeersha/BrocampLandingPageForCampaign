@@ -135,59 +135,28 @@
                 </div>
             </div> <!-- Close form-visual here -->
             <div class="form-content">
-                <form class="contact-form" id="leadForm" name="WebToLeads396465000177527021"
-                    action="https://crm.zoho.in/crm/WebToLeadForm" method="POST" target="hidden-zoho-frame">
-                    <!-- Zoho Hidden Identifiers -->
-                    <input type="text" style="display:none;" name="xnQsjsdp"
-                        value="76ef35433ab43f217c41f31f4bf39e62e20921fde1f16a55eac10413e2f645f9">
-                    <input type="hidden" name="zc_gad" id="zc_gad" value="">
-                    <input type="text" style="display:none;" name="xmIwtLD"
-                        value="4da53946fa7358af5012b1a18abaa8f8ea5f5347d94123ab26174136008e358f7f5ed32cf1418224dc7c79105d7a9bf2">
-                    <input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
-                    <input type="text" style="display:none;" name="returnURL"
-                        value="https://sanoofbrototype.github.io/Brototypelanding/">
-                    <input type="text" style="display:none;" name="Lead Source" value="Website Paid Leads Malayalam">
-                    <input type="text" style="display:none;" name="LEADCF14" value="Website Paid Leads Malayalam">
-                    <input type="text" style="display:none;" name="LEADCF33" value="malayalam">
-                    <input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
-
-                    <!-- UTM & Tracking Parameters (Hidden) -->
-                    <input type="hidden" name="LEADCF16" id="LEADCF16" value=""> <!-- utm_source -->
-                    <input type="hidden" name="LEADCF17" id="LEADCF17" value=""> <!-- utm_medium -->
-                    <input type="hidden" name="LEADCF18" id="LEADCF18" value=""> <!-- utm_campaign -->
-                    <input type="hidden" name="LEADCF21" id="LEADCF21" value=""> <!-- utm_content -->
-                    <input type="hidden" name="LEADCF20" id="LEADCF20" value=""> <!-- utm_term -->
-                    <input type="hidden" name="LEADCF23" id="LEADCF23" value=""> <!-- ref -->
-
-                    <input type="hidden" name="zf_referrer_name" value="">
-                    <input type="hidden" name="zf_redirect_url" value="">
-                    <input type="hidden" name="utm_id" value="">
-                    <input type="hidden" name="utm_adgroup" value="">
-                    <input type="hidden" name="utm_matchtype" value="">
-                    <input type="hidden" name="utm_audience" value="">
-                    <input type="hidden" name="utm_adgroupid" value="">
-                    <input type="hidden" name="utm_network" value="">
-                    <input type="hidden" name="utm_placement" value="">
-                    <input type="hidden" name="utm_hp" value="">
+                <form class="contact-form" id="leadForm" action="/api/leads" method="POST">
+                    <input type="text" name="company_website" hidden tabindex="-1" autocomplete="off">
+                    <input type="hidden" name="language" value="malayalam">
 
                     <div class="form-row" style="display: flex; gap: 10px;">
                         <div class="form-group" style="flex: 1;">
-                            <input type="text" placeholder="First Name" name="First Name" required
+                            <input type="text" placeholder="First Name" name="first_name" required
                                 aria-label="First Name">
                         </div>
                         <div class="form-group" style="flex: 1;">
-                            <input type="text" placeholder="Last Name" name="Last Name" required aria-label="Last Name">
+                            <input type="text" placeholder="Last Name" name="last_name" required aria-label="Last Name">
                         </div>
                     </div>
                     <div class="form-group">
-                        <input type="tel" placeholder="Contact Number" name="Phone" id="phone" required
+                        <input type="tel" placeholder="Contact Number" name="phone" id="phone" required
                             aria-label="Contact Number">
                     </div>
                     <div class="form-group">
-                        <input type="email" placeholder="Email" name="Email" id="email" required aria-label="Email">
+                        <input type="email" placeholder="Email" name="email" id="email" required aria-label="Email">
                     </div>
                     <div class="form-group">
-                        <select name="LEADCF5" id="background" required aria-label="Employment Status">
+                        <select name="employment_status" id="background" required aria-label="Employment Status">
                             <option value="" disabled selected>Employment Status</option>
                             <option value="Student">Student</option>
                             <option value="Fresher">Fresher</option>
@@ -195,6 +164,7 @@
                         </select>
                     </div>
                     <button type="submit" class="btn-primary btn-submit">Talk To Our Career Expert</button>
+                    <p class="form-feedback" role="status"></p>
                 </form>
             </div>
         </div>
@@ -651,63 +621,33 @@
             <div class="popup-header-new">
                 <h3>Talk to our career experts to help you find a <span>suitable career path</span></h3>
             </div>
-            <form class="contact-form-new" id="popupForm" action="https://crm.zoho.in/crm/WebToLeadForm" method="POST"
-                target="hidden-zoho-frame">
-                <!-- Zoho Hidden Identifiers -->
-                <input type="text" style="display:none;" name="xnQsjsdp"
-                    value="76ef35433ab43f217c41f31f4bf39e62e20921fde1f16a55eac10413e2f645f9">
-                <input type="hidden" name="zc_gad" id="zc_gad_popup" value="">
-                <input type="text" style="display:none;" name="xmIwtLD"
-                    value="4da53946fa7358af5012b1a18abaa8f8ea5f5347d94123ab26174136008e358f7f5ed32cf1418224dc7c79105d7a9bf2">
-                <input type="text" style="display:none;" name="actionType" value="TGVhZHM=">
-                <input type="text" style="display:none;" name="returnURL" value="https://join.brototype.com">
-                <input type="text" style="display:none;" name="Lead Source" value="Website Paid Leads Malayalam">
-                <input type="text" style="display:none;" name="LEADCF14" value="Website Paid Leads Malayalam">
-                <input type="text" style="display:none;" name="aG9uZXlwb3Q" value="">
-
-                <!-- UTM & Tracking Parameters (Hidden) -->
-                <input type="hidden" name="LEADCF16" id="LEADCF16_popup" value=""> <!-- utm_source -->
-                <input type="hidden" name="LEADCF17" id="LEADCF17_popup" value=""> <!-- utm_medium -->
-                <input type="hidden" name="LEADCF18" id="LEADCF18_popup" value=""> <!-- utm_campaign -->
-                <input type="hidden" name="LEADCF21" id="LEADCF21_popup" value=""> <!-- utm_content -->
-                <input type="hidden" name="LEADCF20" id="LEADCF20_popup" value=""> <!-- utm_term -->
-                <input type="hidden" name="LEADCF23" id="LEADCF23_popup" value=""> <!-- ref -->
-
-                <input type="hidden" name="zf_referrer_name" value="">
-                <input type="hidden" name="zf_redirect_url" value="">
-                <input type="hidden" name="utm_id" value="">
-                <input type="hidden" name="utm_adgroup" value="">
-                <input type="hidden" name="utm_matchtype" value="">
-                <input type="hidden" name="utm_audience" value="">
-                <input type="hidden" name="utm_adgroupid" value="">
-                <input type="hidden" name="utm_network" value="">
-                <input type="hidden" name="utm_placement" value="">
-                <input type="hidden" name="utm_hp" value="">
+            <form class="contact-form-new" id="popupForm" action="/api/leads" method="POST">
+                <input type="text" name="company_website" hidden tabindex="-1" autocomplete="off">
 
                 <div class="form-row-new">
                     <div class="form-group-new">
                         <label for="popFN">First Name</label>
-                        <input type="text" name="First Name" id="popFN" required>
+                        <input type="text" name="first_name" id="popFN" required>
                     </div>
                     <div class="form-group-new">
                         <label for="popLN">Last Name</label>
-                        <input type="text" name="Last Name" id="popLN" required>
+                        <input type="text" name="last_name" id="popLN" required>
                     </div>
                 </div>
 
                 <div class="form-group-new">
                     <label for="popEmail">Email</label>
-                    <input type="email" name="Email" id="popEmail" required>
+                    <input type="email" name="email" id="popEmail" required>
                 </div>
 
                 <div class="form-group-new">
                     <label for="popupPhoneNew">Contact Number</label>
-                    <input type="tel" name="Phone" id="popupPhoneNew" required>
+                    <input type="tel" name="phone" id="popupPhoneNew" required>
                 </div>
 
                 <div class="form-group-new">
                     <label for="popStatus">Employment Status</label>
-                    <select name="LEADCF5" id="popStatus" required>
+                    <select name="employment_status" id="popStatus" required>
                         <option value="" disabled selected></option>
                         <option value="Student">Student</option>
                         <option value="Fresher">Fresher</option>
@@ -717,7 +657,7 @@
 
                 <div class="form-group-new">
                     <label for="popLang">Language</label>
-                    <select name="LEADCF33" id="popLang" required>
+                    <select name="language" id="popLang" required>
                         <option value="" disabled selected></option>
                         <option value="malayalam">Malayalam</option>
                         <option value="tamil">Tamil</option>
@@ -725,13 +665,11 @@
                 </div>
 
                 <button type="submit" class="btn-submit-new">TALK TO OUR CAREER EXPERT</button>
+                <p class="form-feedback" role="status"></p>
 
             </form>
         </div>
     </div>
-    <!-- Hidden Iframe for Zoho Submission -->
-    <iframe name="hidden-zoho-frame" id="hidden-zoho-frame" style="display:none;"></iframe>
-
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/917034395811?text=Hello!%20I%E2%80%99m%20excited%20to%20start%20learning%20coding.%20Can%20you%20guide%20me%3F"
         class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
@@ -744,9 +682,6 @@
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js" defer></script>
     <script src="script.js" defer></script>
-    <script id='wf_anal'
-        src='https://crm.zohopublic.in/crm/WebFormAnalyticsServeServlet?rid=aaa9d5b5027710f5d360b226a0b9ff4df2a582d708225ad757cede0075c88b45ae1865e74306cac1921f6d802892d7f3gid0f238f3fdedf11f37a4d4ed9f9f38645f9c20a715dc270a44c2347cb24b87e93gidcba648b4c4f05ce0da0ef5b4d88c7c2c431f6871cc6f9116d14586018dd3b9ecgid28f5b9dee13df8639d3f01d3a9d7120faac9e7b802e67ca31c6fe3d4190cf60b&tw=f3e085f9726aab0fe884aee2d8ddcf82be8f5f194467b91855cad82b4c0b980a'
-        defer></script>
 </body>
 
 </html>

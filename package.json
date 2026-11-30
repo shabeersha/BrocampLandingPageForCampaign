@@ -1,0 +1,13 @@
+{
+  "name": "brocamp-campaign",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "express": "4.22.3"
+  }
+}

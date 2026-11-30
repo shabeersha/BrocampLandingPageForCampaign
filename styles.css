@@ -2005,28 +2005,18 @@ h2 {
     animation-direction: reverse;
 }
 
-/* Success Message Styles */
-.form-success-message {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    height: 100%;
-    animation: fadeIn 0.5s ease-out;
-}
-
-
-
-.form-success-message h3 {
-    font-size: 2rem;
+.form-feedback {
     color: #fff;
-    margin-bottom: 10px;
+    margin: 12px 0 0;
+    font-size: 0.95rem;
 }
 
-.form-success-message p {
-    color: var(--text-secondary);
-    font-size: 1.1rem;
+.form-feedback:empty {
+    display: none;
+}
+
+.form-feedback.is-error {
+    color: #ffb4b4;
 }
 
 @keyframes fadeIn {

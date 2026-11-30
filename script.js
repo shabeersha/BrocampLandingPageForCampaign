@@ -1,46 +1,3 @@
-
-
-// Parse and populate UTM/Tracking parameters from URL
-document.addEventListener('DOMContentLoaded', () => {
-    // Map URL params -> Form Input Names
-    const paramMap = {
-        'utm_source': 'LEADCF16',   // Mapped to Zoho Custom Field
-        'utm_medium': 'LEADCF17',   // Mapped to Zoho Custom Field
-        'utm_campaign': 'LEADCF18', // Mapped to Zoho Custom Field
-        'utm_content': 'LEADCF21',  // Mapped to Zoho Custom Field
-        'utm_term': 'LEADCF20',     // Mapped to Zoho Custom Field
-        'ref': 'LEADCF23',          // Mapped to Zoho Custom Field
-        'zf_referrer_name': 'zf_referrer_name',
-        'zf_redirect_url': 'zf_redirect_url',
-        'zc_gad': 'zc_gad',
-        'utm_id': 'utm_id',
-        'utm_adgroup': 'utm_adgroup',
-        'utm_matchtype': 'utm_matchtype',
-        'utm_audience': 'utm_audience',
-        'utm_adgroupid': 'utm_adgroupid',
-        'utm_network': 'utm_network',
-        'utm_placement': 'utm_placement',
-        'utm_hp': 'utm_hp'
-    };
-
-    const urlParams = new URLSearchParams(window.location.search);
-
-    Object.keys(paramMap).forEach(key => {
-        if (urlParams.has(key)) {
-            const value = urlParams.get(key);
-            const inputName = paramMap[key];
-
-            // Update fields in both forms
-            const inputs = document.querySelectorAll(`input[name="${inputName}"]`);
-            inputs.forEach(input => {
-                input.value = value;
-            });
-        }
-    });
-});
-
-
-
 // Background Selection Logic
 const btnIT = document.getElementById('btn-it');
 const btnNonIT = document.getElementById('btn-non-it');
@@ -135,103 +92,70 @@ if (heroBtn) {
     });
 }
 
-// Form Submission Logic
-const leadForm = document.getElementById('leadForm');
+// Lead capture for the inline and popup forms
+const campaignParams = new URLSearchParams(window.location.search);
+const tracking = Object.fromEntries([...campaignParams].filter(([key]) =>
+    /^utm_[a-z0-9_]+$/.test(key) || ['fbclid', 'gclid', 'ref'].includes(key)
+));
+const referrerHost = document.referrer ? new URL(document.referrer).hostname : '';
+if (referrerHost !== window.location.hostname) tracking.referrer_host = referrerHost;
 
-
-
-// International Telephone Input Initialization
-const initPhoneInput = (selector) => {
-    const input = document.querySelector(selector);
-    if (!input) return null;
-    return window.intlTelInput(input, {
-        initialCountry: "in",
+document.querySelectorAll('#leadForm, #popupForm').forEach(form => {
+    const phoneInput = form.elements.namedItem('phone');
+    const submitButton = form.querySelector('[type="submit"]');
+    const feedback = form.querySelector('.form-feedback');
+    const phonePlugin = typeof window.intlTelInput === 'function' ? window.intlTelInput(phoneInput, {
+        initialCountry: 'in',
         separateDialCode: true,
-        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js",
-        preferredCountries: ["in", "ae", "us", "uk"],
-        autoPlaceholder: "off",
-    });
-};
+        utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/utils.js',
+        preferredCountries: ['in', 'ae', 'us', 'gb'],
+        autoPlaceholder: 'off'
+    }) : null;
 
-const iti = initPhoneInput("#phone");
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submitButton.disabled) return;
 
-if (leadForm) {
-    leadForm.addEventListener('submit', function (e) {
-        // Prevent default submission to validate first
-        e.preventDefault();
+        feedback.textContent = '';
+        feedback.classList.remove('is-error');
+        const countryCode = phonePlugin?.getSelectedCountryData().dialCode || '91';
+        const digits = phoneInput.value.replace(/[^\d+]/g, '');
+        const phone = window.intlTelInputUtils && phonePlugin
+            ? phonePlugin.getNumber()
+            : (digits.startsWith('+') ? digits : `+${countryCode}${digits}`);
 
-        // Validate Phone Number
-        if (iti && !iti.isValidNumber()) {
-            let errorMsg = leadForm.querySelector('#main-phone-error-msg');
-            if (!errorMsg) {
-                errorMsg = document.createElement('div');
-                errorMsg.id = 'main-phone-error-msg';
-                errorMsg.style.color = '#dc143c';
-                errorMsg.style.fontSize = '0.85rem';
-                errorMsg.style.marginTop = '5px';
-                errorMsg.style.fontWeight = '500';
-
-                const phoneInput = leadForm.querySelector('#phone');
-                if (phoneInput && phoneInput.parentNode) {
-                    phoneInput.parentNode.parentNode.appendChild(errorMsg);
-                }
-            }
-            errorMsg.innerText = "Please enter a valid phone number.";
-            errorMsg.style.display = 'block';
-
-            const phoneField = leadForm.querySelector('#phone');
-            if (phoneField) phoneField.focus();
+        if (!/^\+[1-9]\d{7,14}$/.test(phone) || (window.intlTelInputUtils && phonePlugin && !phonePlugin.isValidNumber())) {
+            feedback.classList.add('is-error');
+            feedback.textContent = 'Please enter a valid phone number.';
+            phoneInput.focus();
             return;
-        } else {
-            // Clear error if valid
-            const errorMsg = leadForm.querySelector('#main-phone-error-msg');
-            if (errorMsg) errorMsg.style.display = 'none';
         }
 
-        // --- Zoho & Data Prep ---
-        // 1. Update Phone Field with Full Number (for Zoho)
-        if (iti) {
-            const fullPhone = iti.getNumber();
-            // We need to set the value of the actual input so standard POST sends it
-            const phoneField = leadForm.querySelector('input[name="Phone"]');
-            if (phoneField) phoneField.value = fullPhone;
+        const fields = Object.fromEntries(new FormData(form));
+        submitButton.disabled = true;
+        feedback.textContent = 'Sending your enquiry…';
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...fields, phone, country_code: countryCode, tracking })
+            });
+            const result = await response.json();
+            if (!response.ok || result.ok !== true) throw new Error('Enquiry submission failed');
+        } catch {
+            feedback.classList.add('is-error');
+            feedback.textContent = 'We couldn’t send your enquiry. Please try again.';
+            return;
+        } finally {
+            submitButton.disabled = false;
         }
 
-        // 2. Handle Name Splitting - REMOVED (Zoho now handles separate fields)
-
-        // 3. Submit to Zoho Iframe
-        if (leadForm.querySelector('[name="aG9uZXlwb3Q"]').value !== '') return;
-        // Track Lead Event (Robust Check) - Fire BEFORE submit
-        if (typeof window.fbq === 'function') {
-            window.fbq('track', 'Lead');
-        }
-
-        document.charset = "UTF-8";
-        leadForm.submit();
-
-        // 5. Show Success UI Immediately
-        const formContent = document.querySelector('.form-content');
-        const successMessage = document.createElement('div');
-        successMessage.className = 'form-success-message';
-        successMessage.innerHTML = `
-            <h3>Thank You!</h3>
-            <p>Our career expert will contact you shortly.</p>
-        `;
-
-        // Hide form and show success
-        leadForm.style.display = 'none';
-        formContent.appendChild(successMessage);
-
-        // Reset form fields after delay (optional, but form/iframe reload might handle it)
-        setTimeout(() => {
-            if (successMessage.parentNode) {
-                successMessage.parentNode.removeChild(successMessage);
-            }
-            leadForm.style.display = 'block';
-            leadForm.reset();
-        }, 5000);
+        form.reset();
+        feedback.textContent = 'Thank you. Our career team will contact you shortly.';
+        if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
     });
-}
+});
 
 // Video Cards Click Logic
 const videoCards = document.querySelectorAll('.video-facade-card');
@@ -479,7 +403,6 @@ trackContainers.forEach(container => {
 // Scroll Popup Logic
 const scrollPopup = document.getElementById('scrollPopup');
 const closeBtn = document.querySelector('.close-btn-new');
-const popupForm = document.getElementById('popupForm');
 
 if (scrollPopup && closeBtn) {
     const showPopupOnScroll = () => {
@@ -503,99 +426,6 @@ if (scrollPopup && closeBtn) {
         if (e.target === scrollPopup) {
             scrollPopup.classList.remove('show');
         }
-    });
-}
-
-// Popup Phone Input Init
-const itiPopup = initPhoneInput("#popupPhoneNew");
-
-// Popup Form Submission
-if (popupForm) {
-    popupForm.addEventListener('submit', function (e) {
-        // Prevent default to validate
-        e.preventDefault();
-
-        // Validate Phone Number
-        if (itiPopup && !itiPopup.isValidNumber()) {
-            let errorMsg = popupForm.querySelector('#phone-error-msg');
-            if (!errorMsg) {
-                errorMsg = document.createElement('div');
-                errorMsg.id = 'phone-error-msg';
-                errorMsg.style.color = '#dc143c';
-                errorMsg.style.fontSize = '0.85rem';
-                errorMsg.style.marginTop = '5px';
-                errorMsg.style.fontWeight = '500';
-
-                const phoneInput = popupForm.querySelector('#popupPhoneNew');
-                if (phoneInput && phoneInput.parentNode) {
-                    phoneInput.parentNode.parentNode.appendChild(errorMsg);
-                }
-            }
-            errorMsg.innerText = "Please enter a valid phone number.";
-            errorMsg.style.display = 'block';
-
-            const phoneField = popupForm.querySelector('#popupPhoneNew');
-            if (phoneField) phoneField.focus();
-            return;
-        } else {
-            const errorMsg = popupForm.querySelector('#phone-error-msg');
-            if (errorMsg) errorMsg.style.display = 'none';
-        }
-
-        // --- Zoho Data Prep ---
-        if (itiPopup) {
-            const fullPhone = itiPopup.getNumber();
-            // Important: Update 'Phone' input value
-            const phoneField = popupForm.querySelector('input[name="Phone"]');
-            if (phoneField) phoneField.value = fullPhone;
-        }
-
-        // Submit to Zoho Iframe
-        if (popupForm.querySelector('[name="aG9uZXlwb3Q"]').value !== '') return;
-
-        // Track Lead Event (Robust Check) - Fire BEFORE submit
-        if (typeof window.fbq === 'function') {
-            window.fbq('track', 'Lead');
-        }
-
-        document.charset = "UTF-8";
-        popupForm.submit();
-
-
-
-        // --- UI Updates ---
-        const popupContent = scrollPopup.querySelector('.popup-content-new');
-        const form = popupContent.querySelector('form');
-        const header = popupContent.querySelector('.popup-header-new');
-
-        let successMsg = popupContent.querySelector('.popup-success-msg');
-        if (!successMsg) {
-            successMsg = document.createElement('div');
-            successMsg.className = 'popup-success-msg';
-            successMsg.style.textAlign = 'center';
-            successMsg.style.padding = '40px 20px';
-            successMsg.innerHTML = `
-                <h3 style="color: #fff; margin-bottom: 10px;">Thank You!</h3>
-                <p style="color: rgba(255, 255, 255, 0.7);">We will contact you shortly.</p>
-            `;
-            popupContent.appendChild(successMsg);
-        }
-
-        form.style.display = 'none';
-        header.style.display = 'none';
-        successMsg.style.display = 'block';
-        popupContent.style.backgroundColor = '#000000'; // Make card black
-
-        // Reset and Restore after 5 seconds
-        setTimeout(() => {
-            if (successMsg) successMsg.style.display = 'none';
-            if (form) form.style.display = 'block';
-            if (header) header.style.display = 'block';
-            if (popupContent) popupContent.style.backgroundColor = ''; // Restore default
-            form.reset();
-            form.querySelector('button').disabled = false;
-            // scrollPopup.classList.remove('show'); // Optional: Close popup
-        }, 5000);
     });
 }
 
