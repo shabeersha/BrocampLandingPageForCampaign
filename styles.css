@@ -911,7 +911,6 @@ input:-webkit-autofill:active {
 
     .hero-image {
         order: -1;
-        margin-inline: -20px;
     }
 
     .hero-image::after {
@@ -924,7 +923,8 @@ input:-webkit-autofill:active {
 
     .hero-image img {
         max-width: none;
-        height: min(112vw, 35rem);
+        aspect-ratio: 25 / 28;
+        max-height: 35rem;
         object-fit: cover;
         object-position: center top;
         border: 0;
