@@ -921,7 +921,8 @@ input:-webkit-autofill:active {
         margin-bottom: 14px;
     }
 
-    .hero-description {
+    .hero-description,
+    .hero-text .placement-header {
         display: none;
     }
 
@@ -931,19 +932,6 @@ input:-webkit-autofill:active {
 
     .hero-btn {
         order: -1;
-    }
-
-    .hero-text .placement-header {
-        margin: 16px 0 12px;
-    }
-
-    .placement-header .placement-number {
-        font-size: 0.875rem;
-    }
-
-    .placement-header .placement-text {
-        font-size: 0.75rem;
-        white-space: normal;
     }
 
     .background-options {
