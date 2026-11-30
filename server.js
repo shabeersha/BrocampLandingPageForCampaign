@@ -18,8 +18,10 @@ function createApp({
     const app = express();
     app.disable('x-powered-by');
 
-    const assets = new Set(['index.html', 'styles.css', 'script.js', 'logo.webp', 'No.1 Award.webp', 'Hub image.webp',
-        'Brocamp overview.webp']);
+    const assets = new Set([
+        'index.html', 'styles.css', 'script.js', 'logo.webp', 'No.1 Award.webp', 'Hub image.webp', 'Brocamp overview.webp',
+        'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png'
+    ]);
     app.get(/^\/(.*)$/, (req, res, next) => {
         const asset = req.params[0] || 'index.html';
         if (assets.has(asset) || /^Videos\/Video(?:[1-9]|10)\.(?:mp4|webp)$/.test(asset)) {
