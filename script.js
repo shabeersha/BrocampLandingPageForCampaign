@@ -49,14 +49,17 @@ const statsLabel = document.getElementById('stats-label');
 const statsCard = document.getElementById('stats-card');
 
 if (btnIT && btnNonIT && statsNumber && statsLabel) {
+    const nonITPercentage = statsNumber.textContent;
+    const nonITLabel = statsLabel.textContent;
+
     btnIT.addEventListener('click', (e) => {
         // Update buttons
         btnIT.classList.add('active');
         btnNonIT.classList.remove('active');
 
         // Update stats content
-        statsNumber.innerText = "671 Students";
-        statsLabel.innerText = "With IT background Have Already Placed From Brocamp";
+        statsNumber.textContent = '29.5%';
+        statsLabel.textContent = 'of placed Brocamp students came from an IT background';
 
         // Trigger Confetti from stats card position
         triggerConfettiFromElement(statsCard);
@@ -68,8 +71,8 @@ if (btnIT && btnNonIT && statsNumber && statsLabel) {
         btnIT.classList.remove('active');
 
         // Update stats content
-        statsNumber.innerText = "1627 Students";
-        statsLabel.innerText = "With Non-IT background Have Already Placed From Brocamp";
+        statsNumber.textContent = nonITPercentage;
+        statsLabel.textContent = nonITLabel;
 
         // Trigger Confetti from stats card position
         triggerConfettiFromElement(statsCard);

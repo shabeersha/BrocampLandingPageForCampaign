@@ -1082,32 +1082,23 @@ input:-webkit-autofill:active {
         text-align: center;
     }
 
-    .placement-header,
-    .placement-count,
-    .placement-separator,
-    .placement-salary {
-        display: none !important;
+    .hero-text .placement-header {
+        padding: 0 12px;
     }
 
-    .placement-number {
-        font-size: 14px;
-        font-weight: 700;
-        color: #FFA500;
-        line-height: 1;
-        margin-bottom: 2px;
+    .placement-header .placement-number {
+        font-size: 0.875rem;
     }
 
-    .placement-text {
-        font-size: 8px;
-        color: #ccc;
-        line-height: 1;
+    .placement-header .placement-text {
+        font-size: 0.75rem;
+        white-space: normal;
     }
 
     .hero-text p {
         font-size: 0.8rem;
         max-width: 100%;
         text-align: center;
-        display: none;
     }
 
     .hero-subtitle {
@@ -1302,7 +1293,7 @@ h2 {
 }
 
 .placement-header {
-    width: 465px;
+    width: 100%;
     max-width: 465px;
     height: 52px;
     margin-bottom: 20px;
