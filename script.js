@@ -20,14 +20,13 @@ backgroundOptions.forEach(option => {
 });
 
 const leadDialog = document.getElementById('leadDialog');
+const heroButton = document.querySelector('.hero-btn');
 if (typeof leadDialog?.showModal === 'function') {
-    document.querySelectorAll('.hero-btn').forEach(button => {
-        button.setAttribute('aria-haspopup', 'dialog');
-        button.addEventListener('click', event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            leadDialog.showModal();
-        });
+    heroButton.setAttribute('aria-haspopup', 'dialog');
+    heroButton.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        leadDialog.showModal();
     });
     leadDialog.querySelector('.close-btn-new').addEventListener('click', () => leadDialog.close());
     leadDialog.addEventListener('click', event => {

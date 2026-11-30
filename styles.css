@@ -659,11 +659,7 @@ input:-webkit-autofill:active {
     /* Reduced from 67px */
     padding: 0;
     /* Remove padding to ensure height stick */
-    margin: 0 0 22px;
-}
-
-.hero-btn-mobile {
-    display: none;
+    margin: 14px 0 0;
 }
 
 /* Visual Side (Left) - Placeholder */
@@ -929,14 +925,8 @@ input:-webkit-autofill:active {
         order: -4;
     }
 
-    .hero-btn-desktop {
-        display: none;
-    }
-
-    .hero-btn-mobile {
-        display: flex;
+    .hero-btn {
         order: -1;
-        margin: 14px 0 0;
     }
 
     .hero-text .placement-header {
