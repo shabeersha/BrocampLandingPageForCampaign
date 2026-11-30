@@ -20,7 +20,8 @@ function createApp({
 
     const assets = new Set([
         'index.html', 'styles.css', 'script.js', 'logo.webp', 'No.1 Award.webp', 'Hub image.webp', 'Brocamp overview.webp',
-        'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png'
+        'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png',
+        'laurel_left.webp', 'laurel_right.webp'
     ]);
     app.get(/^\/(.*)$/, (req, res, next) => {
         const asset = req.params[0] || 'index.html';

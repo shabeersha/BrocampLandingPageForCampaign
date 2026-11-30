@@ -434,40 +434,10 @@ ul {
 }
 
 .stats-laurel {
-    position: relative;
-    flex: 0 0 0.55em;
-    height: 1.15em;
-    border-left: 1px solid #dca32a;
-    border-radius: 55%;
-    transform: rotate(-18deg);
-}
-
-.stats-laurel:last-child {
-    transform: scaleX(-1) rotate(-18deg);
-}
-
-.stats-laurel::before,
-.stats-laurel::after {
-    content: '';
-    position: absolute;
-    width: 0.17em;
-    height: 0.29em;
-    border-radius: 80% 0 80% 0;
-    background: #f5bf45;
-}
-
-.stats-laurel::before {
-    top: 0.11em;
-    left: -0.18em;
-    box-shadow: -0.06em 0.29em #dda62f, 0.03em 0.57em #c68e25;
-    transform: rotate(-25deg);
-}
-
-.stats-laurel::after {
-    top: 0.18em;
-    left: 0.08em;
-    box-shadow: 0.15em 0.24em #dda62f, 0.39em 0.42em #c68e25;
-    transform: rotate(28deg);
+    display: block;
+    flex: none;
+    width: auto;
+    height: 1.25em;
 }
 
 .stats-label {
