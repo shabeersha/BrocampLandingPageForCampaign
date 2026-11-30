@@ -73,3 +73,33 @@ test('campaign form validation and SalesMax delivery', async () => {
         server.close();
     }
 });
+
+test('Cloudflare Pages routes assets and validates enquiry requests', async () => {
+    const { default: worker } = await import('../pages-worker.mjs');
+    const env = { ASSETS: { fetch: request => new Response(new URL(request.url).pathname) } };
+    const base = 'https://join.brototype.test';
+    const request = (body, contentType = 'application/json') => new Request(`${base}/api/leads`, {
+        method: 'POST', headers: { 'Content-Type': contentType }, body
+    });
+
+    const homepage = await worker.fetch(new Request(base), env);
+    assert.equal(await homepage.text(), '/');
+
+    const wrongMethod = await worker.fetch(new Request(`${base}/api/leads`), env);
+    assert.equal(wrongMethod.status, 405);
+    assert.equal(wrongMethod.headers.get('Allow'), 'POST');
+    assert.equal((await worker.fetch(request('{'), env)).status, 400);
+    assert.equal((await worker.fetch(request('plain text', 'text/plain'), env)).status, 415);
+    assert.equal((await worker.fetch(request('x'.repeat(8193)), env)).status, 413);
+
+    const form = new URLSearchParams({
+        name: 'Mock Learner',
+        phone: '+919000000001',
+        employment_status: 'Fresher',
+        language: 'malayalam',
+        privacy_agreement: 'yes'
+    });
+    const noSecret = await worker.fetch(request(form.toString(), 'application/x-www-form-urlencoded'), env);
+    assert.equal(noSecret.status, 503);
+    assert.equal(noSecret.headers.get('Cache-Control'), 'no-store');
+});

@@ -5,6 +5,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "build": "node build-pages.cjs",
     "start": "node --env-file-if-exists=.env server.js",
     "test": "node --test"
   },
