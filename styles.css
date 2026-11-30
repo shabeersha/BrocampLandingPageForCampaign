@@ -935,7 +935,7 @@ input:-webkit-autofill:active {
 
     .hero-btn-mobile {
         display: flex;
-        order: -2;
+        order: -1;
         margin: 14px 0 0;
     }
 
@@ -963,7 +963,7 @@ input:-webkit-autofill:active {
     }
 
     .stats-card {
-        order: -1;
+        order: -2;
         padding: 10px 16px;
     }
 
