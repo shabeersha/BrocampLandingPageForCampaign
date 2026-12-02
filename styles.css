@@ -301,7 +301,8 @@ ul {
 @media (max-width: 768px) {
     .hero-content {
         gap: 15px;
-        flex-direction: column-reverse;
+        flex-direction: column;
+        /* Text First, Image Second */
         text-align: center;
     }
 }
@@ -312,7 +313,7 @@ ul {
 }
 
 .hero-text h1 {
-    font-size: 2.6rem;
+    font-size: 2.1rem;
     line-height: 1.1;
     margin-bottom: 20px;
 }
@@ -1016,7 +1017,7 @@ input:-webkit-autofill:active {
 @media (max-width: 768px) {
 
     .hero {
-        padding: 150px 0 40px;
+        padding: 250px 0 40px;
         /* Increased from 100px to avoid navbar overlap */
         background: #000;
         display: flex;
@@ -1036,7 +1037,8 @@ input:-webkit-autofill:active {
     .hero-image {
         width: 100%;
         margin-bottom: 5px;
-        order: 1;
+        margin-bottom: 5px;
+
         display: flex;
         justify-content: center;
         /* ✅ CENTER */
@@ -1060,7 +1062,12 @@ input:-webkit-autofill:active {
     /* TEXT */
     .hero-text {
         width: 100%;
-        order: 2;
+        margin-top: 40px;
+        margin-bottom: 30px;
+        /* Gap between text and image */
+
+        /* Added gap above header text */
+
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1192,6 +1199,9 @@ input:-webkit-autofill:active {
         padding-top: 30px;
         /* Reduced gap from courses section */
     }
+
+
+
 }
 
 h2 {
@@ -2739,4 +2749,32 @@ h2 {
     max-width: 600px;
     /* Restrict max width of the single image */
     margin: 0 auto;
+}
+
+/* Force Left Alignment for Career Path Text on Mobile */
+@media (max-width: 768px) {
+
+    .form-visual .moved-headline,
+    h2.moved-headline,
+    .moved-headline.reveal.active {
+        text-align: left !important;
+        margin-left: 10px !important;
+        margin-right: 20px !important;
+        /* Ensure no other centering affects it */
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        width: auto !important;
+        /* Let margins dictate width, or use calc */
+        display: block !important;
+        align-self: stretch !important;
+        transform: none !important;
+        /* Reset any shift */
+    }
+
+    .form-visual {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        width: 100% !important;
+    }
 }
